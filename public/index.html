@@ -45,7 +45,7 @@
         flex-direction: column;
       }
       .hero {
-        padding-top: clamp(4rem, 16vh, 10rem);
+        padding: clamp(4rem, 16vh, 10rem) 1.5rem 0;
         text-align: center;
         transition: padding 0.55s ease;
       }
@@ -78,6 +78,26 @@
       }
       main:has(.expand-toggle:checked) .hero-links {
         margin-top: 0.5rem;
+      }
+      .hero-social {
+        display: flex;
+        justify-content: center;
+        gap: 1.25rem;
+        margin-top: 0.9rem;
+        font-family: var(--mono);
+        font-size: 0.75rem;
+      }
+      .hero-social a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .hero-social a:hover {
+        color: var(--ink);
+      }
+      /* expanded: the hero shrinks to a single line, the stream takes the rest */
+      main:has(.expand-toggle:checked) .hero-social {
+        display: none;
       }
 
       /* visually hidden checkbox drives the expand state, no JS needed */
@@ -245,8 +265,16 @@
       <header class="hero">
         <h1>Hi, I'm Patrick</h1>
         <p class="hero-links">
+          <a href="https://here-be-dragons.ai/">here&nbsp;be&nbsp;dragons</a> — friends with
+          clear minds, thinking about technology and responsibility<br />
           <a href="/hairymess/">hairy&nbsp;mess</a> — GPU fur simulation, live
-          in your browser
+          in your browser<br />
+          <a href="/projects/">previous&nbsp;projects</a> — installations and
+          experiments, 2011–2017
+        </p>
+        <p class="hero-social">
+          <a href="https://github.com/patrickFuerst">github</a>
+          <a href="https://www.linkedin.com/in/fuerstpatrick">linkedin</a>
         </p>
       </header>
       <section class="stream" aria-label="Thoughts my AI agents had along the way">
