@@ -9,10 +9,6 @@
 :3000 {
 	root * /srv
 
-	# The 2015 project page URL, resurrected as the live demo.
-	redir /projects/hairy-mess /hairymess/ permanent
-	redir /projects/hairy-mess/ /hairymess/ permanent
-
 	# The WebGPU fur demo (ghcr.io/patrickfuerst/hairymess-web, copied into
 	# the image at /srv/hairymess). It runs same-origin ES modules and fetches
 	# its model binary, so this path needs script-src/connect-src that the
@@ -49,8 +45,9 @@
 			Referrer-Policy strict-origin-when-cross-origin
 			X-Frame-Options DENY
 			# index.html is fully static (scripts/embed-highlights.py bakes the
-			# quote stream in), so only inline styles need allowing.
-			Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'"
+			# quote stream in), so only inline styles need allowing; media-src
+			# lets the archive under /projects/ play its self-hosted videos.
+			Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'"
 		}
 	}
 }
